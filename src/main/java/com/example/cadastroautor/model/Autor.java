@@ -1,12 +1,31 @@
+
 package com.example.cadastroautor.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
 public class Autor {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     private String nome;
     private String nacionalidade;
     private String obraConhecida;
 
     public Autor() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getNome() {
@@ -33,4 +52,3 @@ public class Autor {
         this.obraConhecida = obraConhecida;
     }
 }
-

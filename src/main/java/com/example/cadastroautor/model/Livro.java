@@ -14,7 +14,7 @@ public class Livro {
 
     private String titulo;
     private String autor;
-    private Integer anoPublicacao;
+    private String isbn;
 
     public Livro() {
     }
@@ -43,11 +43,11 @@ public class Livro {
         this.autor = autor;
     }
 
-    public Integer getAnoPublicacao() {
-        return anoPublicacao;
+    public String getIsbn() {
+        return isbn;
     }
 
-    public void setAnoPublicacao(Integer anoPublicacao) {
-        this.anoPublicacao = anoPublicacao;
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
     }
 }

@@ -1,3 +1,4 @@
+
 package com.example.cadastroautor.controller;
 
 import com.example.cadastroautor.model.Livro;
@@ -12,35 +13,40 @@ import org.springframework.web.bind.annotation.PostMapping;
 @Controller
 public class LivroController {
 
-    private final LivroRepository livroRepository;
+    private final LivroRepository repository;
 
-    public LivroController(LivroRepository livroRepository) {
-        this.livroRepository = livroRepository;
+    public LivroController(LivroRepository repository) {
+        this.repository = repository;
     }
 
     @GetMapping("/livros")
-    public String listar(Model model) {
-        model.addAttribute("livros", livroRepository.findAll());
+    public String listarLivros(Model model) {
+        model.addAttribute("livros", repository.findAll());
         return "livros/lista";
     }
 
     @GetMapping("/livros/novo")
-    public String formulario(Model model) {
+    public String novoLivro(Model model) {
         model.addAttribute("livro", new Livro());
         return "livros/form";
     }
 
     @PostMapping("/livros")
-    public String salvar(@ModelAttribute Livro livro) {
-        livroRepository.save(livro);
+    public String salvarLivro(@ModelAttribute Livro livro) {
+        repository.save(livro);
         return "redirect:/livros";
     }
 
+    @GetMapping("/livros/editar/{id}")
+    public String editarLivro(@PathVariable Long id, Model model) {
+        Livro livro = repository.findById(id).orElseThrow();
+        model.addAttribute("livro", livro);
+        return "livros/form";
+    }
+
     @GetMapping("/livros/excluir/{id}")
-    public String excluir(@PathVariable Long id) {
-        if (livroRepository.existsById(id)) {
-            livroRepository.deleteById(id);
-        }
+    public String excluirLivro(@PathVariable Long id) {
+        repository.deleteById(id);
         return "redirect:/livros";
     }
 }

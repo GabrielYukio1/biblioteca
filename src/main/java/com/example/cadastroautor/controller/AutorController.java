@@ -1,6 +1,8 @@
+
 package com.example.cadastroautor.controller;
 
 import com.example.cadastroautor.model.Autor;
+import com.example.cadastroautor.repository.AutorRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -9,18 +11,19 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Controller
 @RequestMapping("/autores")
 public class AutorController {
 
-    private final List<Autor> autores = new ArrayList<>();
+    private final AutorRepository repository;
+
+    public AutorController(AutorRepository repository) {
+        this.repository = repository;
+    }
 
     @GetMapping
     public String listar(Model model) {
-        model.addAttribute("autores", autores);
+        model.addAttribute("autores", repository.findAll());
         return "autores/lista";
     }
 
@@ -32,15 +35,13 @@ public class AutorController {
 
     @PostMapping("/salvar")
     public String cadastrarAutor(@ModelAttribute Autor autor) {
-        autores.add(autor);
+        repository.save(autor);
         return "redirect:/autores";
     }
 
-    @GetMapping("/excluir/{indice}")
-    public String excluir(@PathVariable int indice) {
-        if (indice >= 0 && indice < autores.size()) {
-            autores.remove(indice);
-        }
+    @GetMapping("/excluir/{id}")
+    public String excluir(@PathVariable Long id) {
+        repository.deleteById(id);
         return "redirect:/autores";
     }
 }

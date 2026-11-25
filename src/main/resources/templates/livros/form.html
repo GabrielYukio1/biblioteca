@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -6,9 +7,11 @@
 </head>
 <body>
 
-<h1>Cadastro de Livros</h1>
+<h1>Cadastrar Livro</h1>
 
 <form th:action="@{/livros}" th:object="${livro}" method="post">
+
+    <input type="hidden" th:field="*{id}">
 
     <label>Título:</label>
     <input type="text" th:field="*{titulo}" required>
@@ -18,17 +21,17 @@
     <input type="text" th:field="*{autor}" required>
     <br><br>
 
-    <label>Ano de publicação:</label>
-    <input type="number" th:field="*{anoPublicacao}" required>
+    <label>ISBN:</label>
+    <input type="text" th:field="*{isbn}" required>
     <br><br>
 
-    <button type="submit">Cadastrar Livro</button>
+    <button type="submit">Salvar</button>
 
 </form>
 
 <br>
 
-<a th:href="@{/livros}">Ver livros cadastrados</a>
+<a th:href="@{/livros}">Voltar para a listagem</a>
 
 </body>
 </html>
